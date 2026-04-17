@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>QuickNotes</title>
+<style>
+    body { font-family: system-ui; background: #f0f0f0; padding: 20px; }
+    textarea { width: 300px; height: 200px; display: block; margin-bottom: 10px; }
+    button { padding: 10px 20px; }
+</style>
+</head>
+<body>
+    <textarea id="notes" placeholder="Your notes..."></textarea>
+    <button onclick="save()">Save</button>
+    <script>
+        document.getElementById('notes').value = localStorage.getItem('notes') || '';
+        function save() { localStorage.setItem('notes', document.getElementById('notes').value); alert('Saved!'); }
+    </script>
+</body>
+</html>
